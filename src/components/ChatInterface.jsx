@@ -1,17 +1,14 @@
 import { useState } from "react";
+import MessageInput from "./MessageInput";
+import MessagePair from "./MessagePair";
 
 export default function ChatInterface() {
-  const [input, setInput] = useState("");
   const [chatHistory, setChatHistory] = useState([]);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
-
+  const handleMessageSend = (message) => {
     const fakeResponse =
       "This is a simulated response.\nIt can span multiple lines.";
-    const newPair = { user: input, assistant: fakeResponse };
-
-    setInput("");
+    const newPair = { user: message, assistant: fakeResponse };
     setChatHistory([newPair, ...chatHistory]);
   };
 
@@ -27,51 +24,18 @@ export default function ChatInterface() {
       }}
     >
       {/* Input area */}
-      <div style={{ display: "flex", gap: "10px" }}>
-        <input
-          type="text"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your message..."
-          style={{ flex: 1, padding: "10px", fontSize: "16px" }}
-        />
-        <button onClick={handleSend} style={{ padding: "10px 20px" }}>
-          Send
-        </button>
+      <div>
+        <MessageInput onSend={handleMessageSend} />
       </div>
 
       {/* Chat history */}
       <div>
         {chatHistory.map((pair, index) => (
-          <div key={index} style={{ marginBottom: "16px" }}>
-            <div style={{ fontWeight: "bold", marginBottom: "4px" }}>User:</div>
-            <div
-              style={{
-                backgroundColor: "#e0f7fa",
-                padding: "10px",
-                borderRadius: "8px",
-                whiteSpace: "pre-wrap",
-                marginBottom: "4px",
-              }}
-            >
-              {pair.user}
-            </div>
-
-            <div style={{ fontWeight: "bold", margin: "8px 0 4px" }}>
-              Assistant:
-            </div>
-            <div
-              style={{
-                backgroundColor: "#f1f1f1",
-                padding: "10px",
-                borderRadius: "8px",
-                whiteSpace: "pre-wrap",
-                marginBottom: "4px",
-              }}
-            >
-              {pair.assistant}
-            </div>
-          </div>
+          <MessagePair
+            key={index}
+            userMessage={pair.user}
+            assistantMessage={pair.assistant}
+          />
         ))}
       </div>
     </div>
