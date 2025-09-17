@@ -17,10 +17,24 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 ## Features
 
+- Get Hugging Face Access Token from environment variable.
+- Test dummy user input and show response in console log.
 - Support UI to send user input and get dummy response.
 - Keep user input and response in chat history.
 
 ## Usage
+
+### Prerequisite
+
+- Create a test token on Hugging Face with read access only.
+- Export it in your shell:\
+  `export REACT_APP_HF_TOKEN=your_test_token`
+
+### Security note
+
+- The token is bundled into client-side JS and visible in browser DevTools.
+- For testing, create a temporary token with read-only permission.
+- After testing, revoke or delete the token to prevent exposure.
 
 ### Development mode
 

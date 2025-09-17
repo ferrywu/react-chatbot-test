@@ -1,9 +1,22 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { hf } from "../utils/hfClient";
 import MessageInput from "./MessageInput";
 import MessagePair from "./MessagePair";
 
 export default function ChatInterface() {
   const [chatHistory, setChatHistory] = useState([]);
+
+  useEffect(() => {
+    const testHF = async () => {
+      const result = await hf.chatCompletion({
+        model: "openai/gpt-oss-20b",
+        messages: [{ role: "user", content: "Hello!" }],
+      });
+      console.log("HF：", result.choices[0].message.content);
+    };
+
+    testHF();
+  }, []);
 
   const handleMessageSend = (message) => {
     const fakeResponse =
