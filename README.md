@@ -18,8 +18,7 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 ## Features
 
 - Get Hugging Face Access Token from environment variable.
-- Test dummy user input and show response in console log.
-- Support UI to send user input and get dummy response.
+- Support UI to send user input and get response of the chatbot.
 - Keep user input and response in chat history.
 
 ## Usage
