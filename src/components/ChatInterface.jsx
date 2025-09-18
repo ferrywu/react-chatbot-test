@@ -1,13 +1,19 @@
 import { useState } from "react";
-import { hf } from "../utils/hfClient";
 import MessageInput from "./MessageInput";
 import MessagePair from "./MessagePair";
+import TokenInput from "./TokenInput";
 
 export default function ChatInterface() {
+  const [hfClient, setHFClient] = useState(null);
   const [chatHistory, setChatHistory] = useState([]);
 
   const handleMessageSend = async (message) => {
-    const result = await hf.chatCompletion({
+    if (!hfClient) {
+      alert("Please enter a valid Hugging Face token first.");
+      return;
+    }
+
+    const result = await hfClient.chatCompletion({
       model: "openai/gpt-oss-20b",
       messages: [{ role: "user", content: message }],
     });
@@ -15,6 +21,10 @@ export default function ChatInterface() {
     const assistantReply = result.choices[0].message.content;
     const newPair = { user: message, assistant: assistantReply };
     setChatHistory([newPair, ...chatHistory]);
+  };
+
+  const handleHFClientReady = (client) => {
+    setHFClient(client);
   };
 
   return (
@@ -28,6 +38,11 @@ export default function ChatInterface() {
         gap: "24px",
       }}
     >
+      {/* Token input */}
+      <div>
+        <TokenInput onHFClientReady={handleHFClientReady} />
+      </div>
+
       {/* Input area */}
       <div>
         <MessageInput onSend={handleMessageSend} />
