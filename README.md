@@ -19,6 +19,7 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 - Support user input of Hugging Face Access Token.
 - Support tuning system prompt and parameters: temperature, top_p, max_tokens.
+- Support typing animation, loading animation, and error handling.
 - Support UI to send user input and get response of the chatbot.
 - Keep user input and response in chat history.
 

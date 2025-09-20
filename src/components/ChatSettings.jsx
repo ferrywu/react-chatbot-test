@@ -1,8 +1,4 @@
-import { useChatSettings } from "../hooks/useChatSettings";
-
-export default function ChatSettings({ onChange }) {
-  const [settings, setSettings] = useChatSettings(onChange);
-
+export default function ChatSettings({ settings, setSettings }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       <input

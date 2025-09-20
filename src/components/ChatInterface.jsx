@@ -1,35 +1,30 @@
 import { useState } from "react";
+import { useChatCompletion } from "../hooks/useChatCompletion";
+import { useChatSettings } from "../hooks/useChatSettings";
+import { useUISettings } from "../hooks/useUISettings";
 import ChatSettings from "./ChatSettings";
+import LoadingIndicator from "./LoadingIndicator";
 import MessageInput from "./MessageInput";
 import MessagePair from "./MessagePair";
 import TokenInput from "./TokenInput";
+import TypingMessage from "./TypingMessage";
+import UISettings from "./UISettings";
 
 export default function ChatInterface() {
   const [hfClient, setHFClient] = useState(null);
   const [chatHistory, setChatHistory] = useState([]);
-  const [chatSettings, setChatSettings] = useState();
+  const [chatSettings, setChatSettings] = useChatSettings();
+  const [uiSettings, setUISettings] = useUISettings();
+
+  const { sendMessage, isLoading, typingMessage, error } = useChatCompletion(
+    hfClient,
+    chatSettings,
+    uiSettings,
+    (newPair) => setChatHistory([newPair, ...chatHistory])
+  );
 
   const handleMessageSend = async (message) => {
-    if (!hfClient) {
-      alert("Please enter a valid Hugging Face token first.");
-      return;
-    }
-    if (!chatSettings) return;
-
-    const result = await hfClient.chatCompletion({
-      model: "openai/gpt-oss-20b",
-      messages: [
-        { role: "system", content: chatSettings.system },
-        { role: "user", content: message },
-      ],
-      temperature: chatSettings.temperature,
-      top_p: chatSettings.top_p,
-      max_tokens: chatSettings.max_tokens,
-    });
-
-    const assistantReply = result.choices[0].message.content;
-    const newPair = { user: message, assistant: assistantReply };
-    setChatHistory([newPair, ...chatHistory]);
+    sendMessage(message);
   };
 
   const handleHFClientReady = (client) => {
@@ -54,7 +49,12 @@ export default function ChatInterface() {
 
       {/* Chat settings */}
       <div>
-        <ChatSettings onChange={(s) => setChatSettings(s)} />
+        <ChatSettings settings={chatSettings} setSettings={setChatSettings} />
+      </div>
+
+      {/* UI behavior settings */}
+      <div>
+        <UISettings settings={uiSettings} setSettings={setUISettings} />
       </div>
 
       {/* Input area */}
@@ -64,6 +64,10 @@ export default function ChatInterface() {
 
       {/* Chat history */}
       <div>
+        {isLoading && <LoadingIndicator type={uiSettings.loadingStyle} />}
+        {typingMessage && <TypingMessage text={typingMessage} />}
+        {error && <div style={{ color: "red" }}>{error.message}</div>}
+
         {chatHistory.map((pair, index) => (
           <MessagePair
             key={index}
