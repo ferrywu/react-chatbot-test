@@ -16,7 +16,7 @@ export function useChatCompletion(
     if (!client) {
       setError({
         type: "MISSING_CLIENT",
-        message: "Please enter a valid Hugging Face token first.",
+        message: "Please login Hugging Face first.",
       });
       return;
     }

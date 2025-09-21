@@ -9,6 +9,9 @@ app_build_command: npm run build
 app_file: build/index.html
 license: mit
 short_description: Test static sdk react template
+hf_oauth: true
+hf_oauth_scopes:
+  - inference-api
 ---
 
 # A Chatbot built with React
@@ -17,13 +20,18 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 ## Features
 
-- Support user input of Hugging Face Access Token.
+- Support OAuth login to Hugging Face.
 - Support tuning system prompt and parameters: temperature, top_p, max_tokens.
 - Support typing animation, loading animation, and error handling.
 - Support UI to send user input and get response of the chatbot.
 - Keep user input and response in chat history.
 
 ## Usage
+
+### Create OAuth App
+
+Create an OAuth app at [Connected Applications](https://huggingface.co/settings/connected-applications) to support OAuth login.\
+Refer to the description of [Sign in with Hugging Face](https://huggingface.co/docs/hub/oauth)
 
 ### Development mode
 

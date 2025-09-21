@@ -6,7 +6,7 @@ import ChatSettings from "./ChatSettings";
 import LoadingIndicator from "./LoadingIndicator";
 import MessageInput from "./MessageInput";
 import MessagePair from "./MessagePair";
-import TokenInput from "./TokenInput";
+import OAuthLogin from "./OAuthLogin";
 import TypingMessage from "./TypingMessage";
 import UISettings from "./UISettings";
 
@@ -44,7 +44,7 @@ export default function ChatInterface() {
     >
       {/* Token input */}
       <div>
-        <TokenInput onHFClientReady={handleHFClientReady} />
+        <OAuthLogin onHFClientReady={handleHFClientReady} />
       </div>
 
       {/* Chat settings */}
